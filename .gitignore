@@ -18,3 +18,11 @@ __pycache__/
 traces/
 *.npy
 *.npz
+
+# Unpublished manuscript drafts and local agent plans (keep on disk only)
+/docs/
+/.hermes/
+
+# Generated notebook exports; the source notebooks and figures are versioned
+/jupyter/template/analysis/*.html
+/jupyter/template/analysis/*.pdf

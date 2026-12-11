@@ -9,9 +9,7 @@
 #include <stdint.h>
 #include <string.h>
 
-#ifdef MLKEM_TRIGGER_A
-#include "hal.h"
-#elif defined(MLKEM_TRIGGER_B)
+#if defined(MLKEM_TRIGGER_A) || defined(MLKEM_TRIGGER_B)
 #include "hal.h"
 #endif
 
@@ -268,7 +266,13 @@ void PQCLEAN_MLKEM768_CLEAN_indcpa_enc(uint8_t c[KYBER_INDCPA_BYTES],
     poly v, k, epp;
 
     unpack_pk(&pkpv, seed, pk);
+#ifdef MLKEM_TRIGGER_B
+    trigger_high();
+#endif
     PQCLEAN_MLKEM768_CLEAN_poly_frommsg(&k, m);
+#ifdef MLKEM_TRIGGER_B
+    trigger_low();
+#endif
     gen_at(at, seed);
 
     for (i = 0; i < KYBER_K; i++) {
@@ -334,12 +338,5 @@ void PQCLEAN_MLKEM768_CLEAN_indcpa_dec(uint8_t m[KYBER_INDCPA_MSGBYTES],
 
     PQCLEAN_MLKEM768_CLEAN_poly_sub(&mp, &v, &mp);
     PQCLEAN_MLKEM768_CLEAN_poly_reduce(&mp);
-
-#ifdef MLKEM_TRIGGER_B
-    trigger_high();
-#endif
     PQCLEAN_MLKEM768_CLEAN_poly_tomsg(m, &mp);
-#ifdef MLKEM_TRIGGER_B
-    trigger_low();
-#endif
 }

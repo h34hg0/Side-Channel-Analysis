@@ -55,7 +55,7 @@ static uint8_t set_ct(uint8_t cmd, uint8_t scmd, uint8_t len, uint8_t *buf)
 
 static uint8_t do_dec(uint8_t cmd, uint8_t scmd, uint8_t len, uint8_t *buf)
 {
-    /* trigger: #ifdef MLKEM_TRIGGER_A / MLKEM_TRIGGER_B inside the pqm4 sources */
+    /* trigger: MLKEM_TRIGGER_A (basemul) and MLKEM_TRIGGER_B (poly_frommsg) in indcpa.c */
     crypto_kem_dec(ss, ct, sk);
     simpleserial_put('r', CRYPTO_BYTES, ss);
     return 0x00;
@@ -68,7 +68,7 @@ static uint8_t reset(uint8_t cmd, uint8_t scmd, uint8_t len, uint8_t *buf)
     return 0x00;
 }
 
-/* 'i': firmware info -> 'r' 4 bytes: params/256, implementation, trigger (bit0=A bit1=B), chunk size */
+/* 'i': firmware info -> 'r' 4 bytes: params/256, implementation, trigger (bit0=A basemul, bit1=B poly_frommsg), chunk size */
 static uint8_t info(uint8_t cmd, uint8_t scmd, uint8_t len, uint8_t *buf)
 {
     uint8_t out[4];
@@ -80,7 +80,7 @@ static uint8_t info(uint8_t cmd, uint8_t scmd, uint8_t len, uint8_t *buf)
 #else
     out[1] = 3;                             /* clean */
 #endif
-    out[2] = 0;                             /* bit0: trigger A (basemul), bit1: trigger B (poly_tomsg) */
+    out[2] = 0;                             /* bit0: A (basemul), bit1: B (poly_frommsg) */
 #ifdef MLKEM_TRIGGER_A
     out[2] |= 0x01;
 #endif

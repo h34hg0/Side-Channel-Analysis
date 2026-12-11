@@ -3,13 +3,13 @@
 against kyber-py (FIPS 203). No board needed.
 
 Default mode calls crypto_kem_dec directly and reports the trigger windows
-(0, 1 or 2 high pulses: A = secret-key basemul, B = poly_tomsg).
+(0, 1 or 2 high pulses: A = secret-key basemul, B = poly_frommsg).
 
     python tools/verify_emu.py firmware/mcu/simpleserial-mlkem/simpleserial-mlkem768-clean-CW308_STM32F4.elf -n 10
 
 --protocol runs the firmware's own main() (SimpleSerial 2.1 loop) with getch/putch
 wired to ChipWhisperer's host class SimpleSerial2, and goes through the same calls
-as jupyter/mlkem-test.ipynb: 'i' info, 's'/'c' chunks (scmd = chunk index), 'd',
+as jupyter/cpa/mlkem-test.ipynb: 'i' info, 's'/'c' chunks (scmd = chunk index), 'd',
 error acks for bad chunks, and the trigger pulse count against the 'i' trigger bits.
 Needs the chipwhisperer package (pip install, or --cw <chipwhisperer>/software).
 

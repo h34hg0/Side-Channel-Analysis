@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# Copy the ML-KEM implementations used by the firmware from a pqm4 checkout into
-# firmware/mcu/pqm4, keeping pqm4's own directory layout and resolving its
-# symlinks into real files (Windows-safe).
+# Copy only the PQClean ML-KEM-768 clean implementation used by the paper.
+# This replaces the instrumented indcpa.c; reapply local A/B trigger edits
+# and rerun the emulator checks before capturing any traces.
 #
 #   tools/import_pqm4.sh /path/to/pqm4      (pqm4 cloned with --recursive)
 set -euo pipefail
@@ -18,16 +18,9 @@ cp -L "$PQM4/mupq/common/fips202.c" "$PQM4/mupq/common/fips202.h" \
       "$PQM4/mupq/common/keccakf1600.h" "$PQM4/mupq/common/randombytes.h" \
       "$PQM4/mupq/common/compat.h" "$DST/mupq/common/"
 
-for n in 512 768 1024; do
-  for impl in m4fspeed m4fstack; do
-    d="crypto_kem/ml-kem-$n/$impl"
-    mkdir -p "$DST/$d"
-    cp -L "$PQM4/$d"/* "$DST/$d/"
-  done
-  d="mupq/pqclean/crypto_kem/ml-kem-$n/clean"
-  mkdir -p "$DST/$d"
-  ( cd "$PQM4/$d" && cp -L *.c *.h LICENSE "$DST/$d/" )
-done
+d="mupq/pqclean/crypto_kem/ml-kem-768/clean"
+mkdir -p "$DST/$d"
+( cd "$PQM4/$d" && cp -L *.c *.h LICENSE "$DST/$d/" )
 
 cat > "$DST/VERSION" <<EOV
 pqm4   $(git -C "$PQM4" rev-parse HEAD 2>/dev/null || echo unknown)
