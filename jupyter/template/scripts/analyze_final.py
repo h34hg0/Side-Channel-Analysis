@@ -27,7 +27,7 @@ def matinv_modq(Mx,q):
 Minv=matinv_modq(M,Q); center=lambda x:((x+Q//2)%Q)-Q//2
 
 # ---- A model from OLD cross-key profile ----
-dp=np.load(base+"mlkem768-clean-O3-basemul-profile-20261104-103224.npz",allow_pickle=False)
+dp=np.load(base+"mlkem768-clean-O3-basemul-profile-20261215-143728.npz",allow_pickle=False)
 Tp=dp['traces'].astype(float); ctp=dp['ct']; dkp=dp['dk'].tobytes()
 shat_p=np.array(shat_from_dk(dkp)); bp=np.array([bhat_from_ct(bytes(c)) for c in ctp])
 fcP=Tp-Tp.mean(0); fnP=np.sqrt((fcP**2).sum(0))+1e-9; V=0
@@ -145,5 +145,5 @@ for (_,NB) in BUD:
               "mean_Calone":float(np.mean(agg[NB]["cbase"])),"full256_hits":agg[NB]["full"],"total":KN*DRAWS}
     print(f"N={NB:3d}: C-alone {np.mean(agg[NB]['cbase']):5.1f} | mean gain {g.mean():+.2f} (std {g.std():.2f}) | "
           f"+gain {int((g>0).sum())}/{KN} keys | 256-hits {agg[NB]['full']}/{KN*DRAWS}")
-json.dump(summ,open(base+"ac-multikey-fusion-FINAL.json","w"),indent=1)
+json.dump(summ,open(base+"result-fusion-A+B-multikey.json","w"),indent=1)
 print(f"saved FINAL  {time.time()-t0:.0f}s")

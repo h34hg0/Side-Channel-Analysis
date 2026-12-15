@@ -14,7 +14,7 @@ Run from the repo root under WSL:
   PYTHONPATH=/mnt/c/Users/imcas/ChipWhisperer/cwenv/Lib/site-packages \
   python3 tools/emu_trigger_cycles.py \
     firmware/mcu/simpleserial-mlkem/simpleserial-mlkem768-clean-CW308_STM32F4.elf \
-    --out traces/emu-trigger-cycles-mlkem768-clean-O3.json
+    --out traces/meta-emulator-trigger-cycles-mlkem768-clean-O3.json
 """
 import argparse
 import json

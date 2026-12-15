@@ -76,7 +76,7 @@ template/
 - `mlkem_helpers.py` — A/B 복원에 필요한 모든 산술(NTT, Montgomery/Barrett 축소, `shat_from_dk`,
   `bhat_from_ct`, 서명표 생성)을 담은 **외부 의존성 없는** 모듈. `course/`의 모든 노트북이 여기서 import한다.
 - `analyze_final.py` — A LDA 모델 + B 200키 템플릿 + soft enumeration 융합을 10키×4 draw×4 예산으로 수행,
-  `traces/ac-multikey-fusion-FINAL.json` 생성. **전체 실행 ~50분**. `mlkem_helpers.py`를 상대경로로
+  `traces/result-fusion-A+B-multikey.json` 생성. **전체 실행 ~50분**. `mlkem_helpers.py`를 상대경로로
   import하므로 리포 어디에 두어도 동작 — 메커니즘만 보려면 자기완결 버전인
   `course/05-AB-fusion-objective.ipynb`를 보라.
 - `a_lda_blind_recovery.py` — 원고의 A 단독 2-fold 교차키 결과(10키 평균 767.8/768) 생성 스크립트.
@@ -90,7 +90,7 @@ template/
 1. **캡처**: `capture/04`(A), `capture/05`(B 공격), `capture/06`(B 프로파일).
    각 실행 전 `analysis/03` §2의 **bit-TVLA |t|** 로 신호 건전성 확인(공격 ~15, 프로파일 ~6 at 200키).
    *재연결 후 측정 경로가 틀어지면 진폭이 정상이어도 bit-TVLA가 무너지므로 반드시 재확인.*
-2. **집계**: `scripts/analyze_final.py` → `traces/ac-multikey-fusion-FINAL.json`.
+2. **집계**: `scripts/analyze_final.py` → `traces/result-fusion-A+B-multikey.json`.
 3. **그림·표**: `analysis/03-multikey-fusion-analysis.ipynb` (§3 Fig.1, §4 Table 1, §5 Fig.2+Table 2).
 
 ## 산출 그림·표 요약
