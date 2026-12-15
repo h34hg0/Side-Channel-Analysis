@@ -9,7 +9,7 @@ Default mode calls crypto_kem_dec directly and reports the trigger windows
 
 --protocol runs the firmware's own main() (SimpleSerial 2.1 loop) with getch/putch
 wired to ChipWhisperer's host class SimpleSerial2, and goes through the same calls
-as jupyter/cpa/mlkem-test.ipynb: 'i' info, 's'/'c' chunks (scmd = chunk index), 'd',
+as the SimpleSerial2 host flow: 'i' info, 's'/'c' chunks (scmd = chunk index), 'd',
 error acks for bad chunks, and the trigger pulse count against the 'i' trigger bits.
 Needs the chipwhisperer package (pip install, or --cw <chipwhisperer>/software).
 

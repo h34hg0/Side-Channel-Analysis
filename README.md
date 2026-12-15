@@ -16,7 +16,8 @@ ChipWhisperer Husky·CW308-STM32F415에서 PQClean **ML-KEM-768 clean (`-O3`)** 
 | `firmware/mcu/simpleserial-mlkem/` | SimpleSerial 2.1(230400 baud) 펌웨어·빌드 옵션 |
 | `firmware/mcu/pqm4/mupq/pqclean/crypto_kem/ml-kem-768/clean/` | ML-KEM-768 clean; `indcpa.c`의 A/B 트리거만 계측용 수정 |
 | `firmware/mcu/{Makefile.inc,crypto/,hal/,simpleserial/}` | 빌드·UART·STM32F4 HAL 의존성 (HAL 추가 파일은 서브모듈) |
-| `jupyter/Setup_Scripts/`, `jupyter/cpa/` | 보드 연결, basemul CPA·TVLA·기능 테스트 |
+| `jupyter/Setup_Scripts/` | 보드 연결 스크립트 |
+| `jupyter/template/` | A(basemul)·B(poly_frommsg) 캡처·프로파일·공격·융합 분석 |
 | `jupyter/template/capture/` | A/B 프로파일·공격 파형 수집 (01~06) |
 | `jupyter/template/course/` | A/B 누출·템플릿 공격·결합 학습 (00~06) |
 | `jupyter/template/analysis/`, `figures/`, `scripts/` | 결과 분석, 그림, 산술·공격 코드 |
